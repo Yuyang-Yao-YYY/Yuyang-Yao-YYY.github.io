@@ -8,7 +8,7 @@ title: "Home"
 
 # Yuyang Yao
 
-I am an MPhil student in Linguistics, Philology and Phonetics at the University of Oxford.
+I am a second-year MPhil student in Linguistics at the University of Oxford.
 
 My research lies at the intersection of cognitive science of language, computational modelling, and artificial intelligence.
 
