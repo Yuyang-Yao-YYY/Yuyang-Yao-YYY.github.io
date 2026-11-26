@@ -5,5 +5,5 @@ showTitle: false
 
 - Cognitive Science of Language
 - Computational Modelling of Language Processing
-- Language Models
+- Linguistics of Large Language Models
 - Mechanistic Interpretability
