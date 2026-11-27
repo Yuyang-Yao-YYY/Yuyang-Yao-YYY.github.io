@@ -1,0 +1,227 @@
+/* Publication hover previews: a title button opens a card with a short SVG animation. */
+
+:root {
+    --pp-acc: #8e5ea2;
+    /* data colours (Okabe-Ito based): na = blue, te = amber, LLMs = magenta, people = ink */
+    --pp-te: #9a6700;
+    --pp-na: #0072b2;
+    --pp-llm: #c8327c;
+}
+
+:root[data-theme="dark"] {
+    --pp-acc: #b58ad0;
+    --pp-te: #f0b429;
+    --pp-na: #4fa3e0;
+    --pp-llm: #f06ba8;
+}
+
+/* Trigger: the paper title, styled as text with a dotted underline */
+.hb {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    text-align: inherit;
+    cursor: pointer;
+    text-decoration: underline dotted 1.5px;
+    text-decoration-color: var(--pp-acc);
+    text-underline-offset: 4px;
+}
+
+.hb:hover,
+.hb[aria-expanded="true"] {
+    color: var(--pp-acc);
+}
+
+.hb:focus-visible {
+    outline: 2px solid var(--pp-acc);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Card */
+.hbpop {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 200;
+    width: min(560px, 94vw);
+    background: var(--theme);
+    color: var(--content);
+    border: 1px solid color-mix(in srgb, var(--pp-acc) 28%, var(--border));
+    border-top: 3px solid var(--pp-acc);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 12px 32px -4px rgba(16, 24, 40, .18);
+    padding: 12px 14px;
+    animation: pp-pop .14s ease-out;
+}
+
+.hbpop.open { display: block; }
+.hbpop.up { animation-name: pp-pop-up; }
+
+.hbpop::before,
+.hbpop::after {
+    content: "";
+    position: absolute;
+    left: var(--ax, 50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-color: transparent;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.hbpop::before {
+    bottom: calc(100% + 2px);
+    border-width: 0 8px 8px;
+    border-bottom-color: var(--pp-acc);
+}
+
+.hbpop::after { display: none; }
+
+.hbpop.up::before {
+    bottom: auto;
+    top: 100%;
+    border-width: 9px 9px 0;
+    border-top-color: color-mix(in srgb, var(--pp-acc) 28%, var(--border));
+}
+
+.hbpop.up::after {
+    display: block;
+    top: 100%;
+    border-width: 8px 8px 0;
+    border-top-color: var(--theme);
+}
+
+.hbpop .cap {
+    text-wrap: balance;
+    margin: 10px 0 0;
+    font-size: .92rem;
+    line-height: 1.45;
+    color: var(--primary);
+}
+
+.hbpop .cit {
+    margin: 3px 0 0;
+    font-size: .74rem;
+    line-height: 1.3;
+    color: var(--secondary);
+}
+
+.hbpop .rel {
+    margin: 10px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: .8rem;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.hbpop .rel strong {
+    font-weight: 600;
+    color: var(--pp-acc);
+}
+
+@keyframes pp-pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes pp-pop-up { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Animation canvas */
+.hba {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid color-mix(in srgb, var(--pp-acc) 14%, var(--border));
+    border-radius: 8px;
+    padding: 4px;
+    background: var(--theme);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.hba text { fill: var(--primary); }
+.hba .pp-sm { font-size: 13px; fill: var(--secondary); }
+.hba .pp-mid { text-anchor: middle; }
+.hba .pp-hd { font-size: 14px; fill: var(--secondary); }
+.hba .pp-row { font-size: 14px; font-weight: 600; }
+.hba .pp-bt { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 15px; text-anchor: middle; }
+.hba .pp-tag { font-size: 13px; font-weight: 600; text-anchor: middle; }
+.hba .pp-end { font-size: 13px; font-weight: 600; }
+/* CSS text-anchor overrides the SVG attribute, so alignment lives in classes only */
+.hba .pp-right { text-anchor: end; }
+.hba .pp-model { font-size: 13px; fill: var(--primary); }
+.hba .pp-guide { stroke: var(--border); stroke-width: 1; }
+.hba .pp-hline { stroke: var(--primary); stroke-width: 1.3; stroke-dasharray: 2 3; opacity: .55; }
+.hba .pp-ann { font-size: 14px; font-weight: 700; fill: var(--pp-llm); }
+.hba .pp-te { fill: var(--pp-te); font-weight: 700; font-style: normal; }
+.hba .pp-na { fill: var(--pp-na); font-weight: 700; font-style: normal; }
+.hba .pp-te-s { stroke: var(--pp-te); }
+.hba .pp-na-s { stroke: var(--pp-na); }
+.hba .pp-brk { fill: none; stroke-width: 1.5; stroke-linejoin: round; }
+.hba .pp-bub { fill: var(--code-bg); stroke: var(--tertiary); stroke-width: 1; }
+.hba .pp-axis { stroke: var(--secondary); stroke-width: 1.5; opacity: .7; }
+.hba .pp-ref { stroke: var(--tertiary); stroke-width: 1.3; stroke-dasharray: 3 4; }
+.hba .pp-human { fill: var(--primary); }
+.hba .pp-llm { fill: var(--pp-llm); }
+.hba .pp-alien { fill: #8fc97a; }
+.hba .pp-stroke { stroke: #6fae5a; stroke-width: 2; stroke-linecap: round; }
+.hba .pp-gem { fill: #d5d9dd; stroke: #8a9097; stroke-width: 1.2; stroke-linejoin: round; }
+
+/*
+ * Timeline: each .seq / .seqd element enters at its own --t delay.
+ * Without .play every element shows its final state, so the card is
+ * a complete static figure before (and without) the animation.
+ */
+@keyframes pp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pp-drop { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+
+.hba.play .seq { animation: pp-in .35s ease-out var(--t, 0s) both; }
+.hba.play .seqd { animation: pp-drop .45s cubic-bezier(.3, 1.4, .5, 1) var(--t, 0s) both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hbpop { animation: none; }
+    .hba * { animation: none !important; }
+}
+
+/* Paper 2 (acoustic): probe = blue, trained layers / after training = bluish green, before / answer = gray */
+:root { --pp2-probe: #0072b2; --pp2-train: #009e73; --pp2-gray: #a3a8ad; }
+:root[data-theme="dark"] { --pp2-probe: #4fa3e0; --pp2-train: #3cc79a; --pp2-gray: #6e7378; }
+.hba .pp2-wave rect { fill: var(--secondary); opacity: .55; }
+.hba .pp2-contour { fill: none; stroke: var(--primary); stroke-width: 2.2; stroke-linecap: round; }
+.hba .pp2-q { font-size: 15px; font-weight: 600; }
+.hba .pp2-lab { font-size: 13px; font-weight: 600; }
+.hba .pp2-val { font-size: 13px; font-weight: 700; }
+.hba .pp2-hd2 { font-size: 13px; font-weight: 600; fill: var(--pp2-train); }
+.hba .pp2-probe { fill: var(--pp2-probe); }
+.hba .pp2-gray { fill: var(--pp2-gray); }
+.hba .pp2-train { fill: var(--pp2-train); }
+.hba .pp2-track { fill: var(--code-bg); }
+.hba .pp2-band { fill: color-mix(in srgb, var(--pp2-train) 12%, transparent); }
+.hba .pp2-tick { stroke: var(--primary); stroke-width: 2; }
+.hba .pp2-before { fill: var(--secondary); font-weight: 600; }
+.hba .pp2-after { fill: var(--pp2-train); font-weight: 700; }
+
+/* Bars that grow from their baseline */
+@keyframes pp-grow-y { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes pp-grow-x { from { transform: scaleX(0); } to { transform: none; } }
+.hba .pp2-gy { transform-box: fill-box; transform-origin: 50% 100%; }
+.hba .pp2-gx { transform-box: fill-box; transform-origin: 0 50%; }
+.hba.play .seq .pp2-gy { animation: pp-grow-y .5s ease-out var(--t, 0s) both; }
+.hba.play .pp2-gx.seq, .hba.play .seq .pp2-gx { animation: pp-grow-x .6s ease-out var(--t, 0s) both; }
+
+/* Paper 3 (full duplex): asked / pause = blue, content that needs a response = vermilion, neutral = gray */
+:root { --pp3-ask: #0072b2; --pp3-need: #d55e00; }
+:root[data-theme="dark"] { --pp3-ask: #4fa3e0; --pp3-need: #f08a4b; }
+.hba .pp3-lab { font-size: 13px; font-weight: 700; }
+.hba .pp3-ask { fill: var(--pp3-ask); }
+.hba .pp3-need { fill: var(--pp3-need); }
+.hba .pp3-neu { fill: var(--secondary); }
+.hba .pp3-say { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 14px; fill: var(--secondary); }
+.hba .pp3-say tspan { font-style: normal; font-weight: 600; }
+.hba .pp3-strip { fill: var(--code-bg); }
+.hba .pp3-val { font-size: 13px; font-weight: 700; }
+.hba .pp3-bar-ask { fill: var(--pp3-ask); }
+.hba .pp3-bar-need { fill: var(--pp3-need); }
+.hba .pp3-bar-neu { fill: var(--pp2-gray); }

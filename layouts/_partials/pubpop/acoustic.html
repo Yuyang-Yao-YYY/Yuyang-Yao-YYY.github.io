@@ -1,0 +1,77 @@
+<div class="hbpop" id="pop-acoustic" role="tooltip">
+  <svg class="hba" viewBox="0 0 640 285" role="img" xmlns="http://www.w3.org/2000/svg"
+       aria-label="Animation: a recording has two parts, A and B, and the question asks which is higher in pitch. Inside Gemma-4 12B a linear probe reads the answer at 97.9% in the early layers, 65.6% in the middle layers and 52.1% in the late layers, while the model answers correctly only 49.4% of the time, at chance. After LoRA training in layers 10 to 25, accuracy on within-recording structure tasks rises from 35.4% to 66.2%, near Gemini at 75.4%, while lexical accuracy stays at 78.3% to 79.1%.">
+    <g aria-hidden="true">
+      <!-- Scene 1: the recording and the question -->
+      <g class="seq" style="--t:0s">
+        <g class="pp2-wave"><rect x="22" y="42.3" width="3" height="11.4" rx="1.5"/><rect x="27" y="38.0" width="3" height="20.0" rx="1.5"/><rect x="32" y="38.6" width="3" height="18.8" rx="1.5"/><rect x="37" y="34.5" width="3" height="27.0" rx="1.5"/><rect x="42" y="35.3" width="3" height="25.4" rx="1.5"/><rect x="47" y="32.7" width="3" height="30.7" rx="1.5"/><rect x="52" y="32.3" width="3" height="31.3" rx="1.5"/><rect x="57" y="32.1" width="3" height="31.7" rx="1.5"/><rect x="62" y="30.0" width="3" height="36.1" rx="1.5"/><rect x="67" y="32.7" width="3" height="30.6" rx="1.5"/><rect x="72" y="28.5" width="3" height="39.1" rx="1.5"/><rect x="77" y="34.1" width="3" height="27.7" rx="1.5"/><rect x="82" y="28.0" width="3" height="40.0" rx="1.5"/><rect x="87" y="34.5" width="3" height="26.9" rx="1.5"/><rect x="92" y="28.7" width="3" height="38.6" rx="1.5"/><rect x="97" y="33.3" width="3" height="29.3" rx="1.5"/><rect x="102" y="30.5" width="3" height="35.1" rx="1.5"/><rect x="107" y="33.0" width="3" height="29.9" rx="1.5"/><rect x="112" y="33.1" width="3" height="29.9" rx="1.5"/><rect x="117" y="33.9" width="3" height="28.2" rx="1.5"/><rect x="122" y="36.3" width="3" height="23.5" rx="1.5"/><rect x="127" y="36.2" width="3" height="23.5" rx="1.5"/><rect x="132" y="39.9" width="3" height="16.2" rx="1.5"/><rect x="137" y="40.9" width="3" height="14.2" rx="1.5"/><rect x="162" y="41.0" width="3" height="14.0" rx="1.5"/><rect x="167" y="39.3" width="3" height="17.5" rx="1.5"/><rect x="172" y="36.7" width="3" height="22.5" rx="1.5"/><rect x="177" y="35.4" width="3" height="25.2" rx="1.5"/><rect x="182" y="34.9" width="3" height="26.3" rx="1.5"/><rect x="187" y="32.2" width="3" height="31.6" rx="1.5"/><rect x="192" y="34.4" width="3" height="27.2" rx="1.5"/><rect x="197" y="29.9" width="3" height="36.3" rx="1.5"/><rect x="202" y="35.0" width="3" height="25.9" rx="1.5"/><rect x="207" y="28.5" width="3" height="39.0" rx="1.5"/><rect x="212" y="34.2" width="3" height="27.5" rx="1.5"/><rect x="217" y="28.3" width="3" height="39.4" rx="1.5"/><rect x="222" y="32.4" width="3" height="31.3" rx="1.5"/><rect x="227" y="29.2" width="3" height="37.6" rx="1.5"/><rect x="232" y="31.2" width="3" height="33.7" rx="1.5"/><rect x="237" y="31.0" width="3" height="33.9" rx="1.5"/><rect x="242" y="31.0" width="3" height="34.1" rx="1.5"/><rect x="247" y="33.6" width="3" height="28.8" rx="1.5"/><rect x="252" y="32.0" width="3" height="32.1" rx="1.5"/><rect x="257" y="36.5" width="3" height="22.9" rx="1.5"/><rect x="262" y="34.2" width="3" height="27.5" rx="1.5"/><rect x="267" y="39.5" width="3" height="16.9" rx="1.5"/><rect x="272" y="38.0" width="3" height="20.0" rx="1.5"/><rect x="277" y="41.9" width="3" height="12.1" rx="1.5"/></g>
+        <path d="M22 30 Q50 26 80 30 T138 29" class="pp2-contour"/>
+        <path d="M162 17 Q190 12 220 16 T278 14" class="pp2-contour"/>
+        <text x="80" y="84" class="pp-sm pp-mid">A</text>
+        <text x="220" y="84" class="pp-sm pp-mid">B</text>
+      </g>
+      <g class="seq" style="--t:.35s">
+        <text x="310" y="38" class="pp2-q">Q: Which part is higher in pitch, A or B?</text>
+        <text x="310" y="58" class="pp-sm">the words alone cannot answer this</text>
+      </g>
+
+      <!-- Scene 2: probe readout by layer stage vs the model's answer (Fig. 1b, pitch). y = 240 - 1.1 * accuracy -->
+      <g class="seq" style="--t:1s">
+        <text x="10" y="108" class="pp-hd">Inside Gemma-4 12B: can a linear probe read it?</text>
+        <rect x="128" y="120" width="84" height="124" class="pp2-band"/>
+        <line x1="45" y1="240" x2="400" y2="240" class="pp-axis"/>
+        <line x1="48" y1="185.0" x2="400" y2="185.0" class="pp-ref"/>
+        <text x="44" y="189.0" class="pp-sm pp-right">chance</text>
+        <text x="85" y="257" class="pp2-lab pp-mid">early</text>
+        <text x="85" y="272" class="pp-sm pp-mid">layers 0–9</text>
+        <text x="170" y="257" class="pp2-lab pp-mid">middle</text>
+        <text x="170" y="272" class="pp-sm pp-mid">layers 10–25</text>
+        <text x="255" y="257" class="pp2-lab pp-mid">late</text>
+        <text x="255" y="272" class="pp-sm pp-mid">layers 26–48</text>
+        <text x="355" y="257" class="pp2-lab pp-mid">answer</text>
+        <text x="355" y="272" class="pp-sm pp-mid">model's reply</text>
+      </g>
+      <g class="seq" style="--t:1.4s">
+        <rect x="50" y="132.3" width="70" height="107.7" class="pp2-probe pp2-gy"/>
+        <text x="85" y="126.3" class="pp2-val pp-mid">97.9%</text>
+      </g>
+      <g class="seq" style="--t:1.8s">
+        <rect x="135" y="167.8" width="70" height="72.2" class="pp2-probe pp2-gy"/>
+        <text x="170" y="161.8" class="pp2-val pp-mid">65.6%</text>
+      </g>
+      <g class="seq" style="--t:2.2s">
+        <rect x="220" y="182.7" width="70" height="57.3" class="pp2-probe pp2-gy"/>
+        <text x="255" y="176.7" class="pp2-val pp-mid">52.1%</text>
+      </g>
+      <g class="seq" style="--t:2.9s">
+        <rect x="320" y="185.7" width="70" height="54.3" class="pp2-gray pp2-gy"/>
+        <text x="355" y="179.7" class="pp2-val pp-mid">49.4%</text>
+      </g>
+      <text x="300" y="146" class="pp-ann pp-mid seq" style="--t:3.4s">in there, but not used</text>
+
+      <!-- Scene 3: train LoRA in the readout-decline layers (Table 2). x = 445 + 1.8 * accuracy -->
+      <g class="seq" style="--t:4.2s">
+        <text x="445" y="108" class="pp2-hd2">After LoRA in layers 10–25:</text>
+        <text x="445" y="138" class="pp-model">structure tasks</text>
+        <rect x="445" y="146" width="180" height="12" rx="3" class="pp2-track"/>
+        <rect x="445" y="146" width="119.2" height="12" rx="3" class="pp2-train pp2-gx seq" style="--t:4.8s"/>
+        <rect x="445" y="146" width="63.7" height="12" rx="3" class="pp2-gray"/>
+        <text x="445" y="200" class="pp-model">word-based tasks</text>
+        <rect x="445" y="208" width="180" height="12" rx="3" class="pp2-track"/>
+        <rect x="445" y="208" width="142.4" height="12" rx="3" class="pp2-train pp2-gx seq" style="--t:5.3s"/>
+        <rect x="445" y="208" width="140.9" height="12" rx="3" class="pp2-gray"/>
+      </g>
+      <g class="seq" style="--t:5.8s">
+        <line x1="580.7" y1="142" x2="580.7" y2="162" class="pp2-tick"/>
+        <text x="580.7" y="138" class="pp-sm pp-mid">Gemini</text>
+      </g>
+      <g class="seq" style="--t:6.2s">
+        <text x="445" y="176" class="pp-sm"><tspan class="pp2-before">35.4%</tspan> → <tspan class="pp2-after">66.2%</tspan></text>
+        <text x="445" y="238" class="pp-sm"><tspan class="pp2-before">78.3%</tspan> → <tspan class="pp2-after">79.1%</tspan> · kept</text>
+      </g>
+    </g>
+  </svg>
+  <p class="cap">The model's early layers already encode which part is higher in pitch, yet its answer is at chance. Training the layers where that information fades makes the model use it.</p>
+  <p class="cit">Peng, Nuchged &amp; Yao, arXiv 2026</p>
+  <p class="rel"><strong>Related:</strong> recording gain · linear probing · LoRA</p>
+</div>

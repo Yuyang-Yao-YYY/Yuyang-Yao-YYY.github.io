@@ -1,0 +1,70 @@
+{{- if .IsHome }}
+{{- partial "pubpop/politeness.html" . }}
+{{- partial "pubpop/acoustic.html" . }}
+{{- partial "pubpop/duplex.html" . }}
+<script>
+(function () {
+  var cur = null, timer, touch = false, lastY = 0;
+  function popOf(b) { return document.getElementById(b.getAttribute('aria-controls')); }
+
+  function place(b, p) {
+    // A wrapped title has several line boxes: anchor to the one under the pointer.
+    var rects = b.getClientRects(), r = rects[0];
+    for (var i = 0; i < rects.length; i++) if (lastY >= rects[i].top && lastY <= rects[i].bottom) r = rects[i];
+    var vw = document.documentElement.clientWidth, w = p.offsetWidth, h = p.offsetHeight;
+    var x = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12));
+    var y = r.bottom + 12, up = false;
+    if (y + h > innerHeight && r.top - 12 - h >= 0) { y = r.top - 12 - h; up = true; }
+    p.classList.toggle('up', up);
+    p.style.setProperty('--ax', Math.max(20, Math.min(r.left + r.width / 2 - x, w - 20)) + 'px');
+    p.style.left = x + scrollX + 'px';
+    p.style.top = y + scrollY + 'px';
+  }
+
+  function open(b) {
+    clearTimeout(timer);
+    if (cur === b) return;
+    shut();
+    cur = b;
+    var p = popOf(b), svg = p.querySelector('svg');
+    p.classList.add('open');
+    place(b, p);
+    b.setAttribute('aria-expanded', 'true');
+    // Restart the animation from frame 0 on every open.
+    svg.classList.remove('play');
+    void svg.getBoundingClientRect();
+    svg.classList.add('play');
+  }
+
+  function shut() {
+    if (!cur) return;
+    popOf(cur).classList.remove('open');
+    cur.setAttribute('aria-expanded', 'false');
+    cur = null;
+  }
+
+  function later() { clearTimeout(timer); timer = setTimeout(shut, 150); }
+
+  document.querySelectorAll('.hb[aria-controls]').forEach(function (b) {
+    var p = popOf(b);
+    if (!p) return;
+    b.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; });
+    b.addEventListener('mouseenter', function (e) { lastY = e.clientY; if (!touch) open(b); });
+    b.addEventListener('focus', function () { if (!touch) open(b); });
+    b.addEventListener('mouseleave', function () { if (!touch) later(); });
+    b.addEventListener('blur', function () { if (!touch) later(); });
+    b.addEventListener('click', function (e) {
+      if (touch) { lastY = e.clientY; cur === b ? shut() : open(b); }
+    });
+    p.addEventListener('mouseenter', function () { clearTimeout(timer); });
+    p.addEventListener('mouseleave', function () { if (!touch) later(); });
+  });
+
+  document.addEventListener('keydown', function (e) { touch = false; if (e.key === 'Escape') shut(); });
+  document.addEventListener('pointerdown', function (e) {
+    if (cur && !e.target.closest('.hb, .hbpop')) shut();
+  });
+  addEventListener('resize', function () { if (cur) place(cur, popOf(cur)); });
+})();
+</script>
+{{- end }}
