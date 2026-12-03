@@ -13,11 +13,6 @@ url = "/#home"
 weight = 10
 
 [[menu.main]]
-name = "Research"
-url = "/#research"
-weight = 20
-
-[[menu.main]]
 name = "Publications"
 url = "/#publications"
 weight = 30
@@ -48,10 +43,6 @@ title = "Yuyang Yao"
 subtitle = """
 Cognitive Science of Language | Computational Modelling | Language Models
 """
-
-[[params.profileMode.buttons]]
-name = "Research"
-url = "/research/"
 
 [[params.profileMode.buttons]]
 name = "CV"

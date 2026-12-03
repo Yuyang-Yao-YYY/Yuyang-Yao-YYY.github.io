@@ -26,15 +26,9 @@ html {
     padding-top: 3rem;
 }
 
-#research {
-    border-top: 0;
-    margin-top: 0;
-    padding-top: 0;
-}
-
 .profile-photo-frame {
     float: right;
-    width: 220px;
+    width: 280px;
     margin: 50px 0 1.5rem 2rem;
 }
 
@@ -49,7 +43,7 @@ html {
     .profile-photo-frame {
         float: none;
         display: block;
-        width: 140px;
+        width: 200px;
         margin: 0 auto 1.5rem;
     }
 }
